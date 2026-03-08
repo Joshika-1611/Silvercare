@@ -20,7 +20,8 @@ export function SignupPage({ onSignup, onGoToLogin }: { onSignup: (u: User) => v
     if (res.ok) {
       onSignup(await res.json());
     } else {
-      setError('Signup failed. Email might already be in use.');
+      const data = await res.json();
+      setError(data.error || 'Signup failed. Please try again.');
     }
   };
 

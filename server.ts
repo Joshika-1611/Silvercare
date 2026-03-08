@@ -25,10 +25,16 @@ app.post("/api/auth/signup", (req, res) => {
   const { email, password, role, name, phone, caregiver_id } = req.body;
   try {
     const stmt = db.prepare("INSERT INTO users (email, password, role, name, phone, caregiver_id) VALUES (?, ?, ?, ?, ?, ?)");
-    const result = stmt.run(email, password, role, name, phone, caregiver_id || null);
+    const result = stmt.run(email, password, role, name, phone || null, caregiver_id || null);
     res.json({ id: result.lastInsertRowid, email, role, name });
   } catch (err: any) {
-    res.status(400).json({ error: err.message });
+    if (err.message.includes("UNIQUE constraint failed: users.email")) {
+      res.status(400).json({ error: "This email address is already in use." });
+    } else if (err.message.includes("FOREIGN KEY constraint failed")) {
+      res.status(400).json({ error: "The Caregiver ID provided is invalid." });
+    } else {
+      res.status(400).json({ error: err.message });
+    }
   }
 });
 
