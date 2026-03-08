@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+    font-size: 1.125rem; /* Base font size 18px for better readability */
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-extrabold tracking-tight;
+  }
+}
+
+/* Custom scrollbar for better visibility */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full border-4 border-gray-100;
+}
+
+/* Large touch targets for interactive elements */
+button, a, input, select {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+/* Calendar styling override */
+.react-calendar {
+  width: 100% !important;
+  border: none !important;
+  border-radius: 1.5rem !important;
+  padding: 1rem !important;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1) !important;
+  background-color: white !important;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif !important;
+}
+
+.react-calendar__navigation button {
+  font-size: 1.25rem !important;
+  line-height: 1.75rem !important;
+  font-weight: 700 !important;
+  color: #2563eb !important;
+}
+
+.react-calendar__tile--active {
+  background-color: #2563eb !important;
+  color: white !important;
+  border-radius: 0.75rem !important;
+}
+
+.react-calendar__tile--now {
+  background-color: #eff6ff !important;
+  color: #2563eb !important;
+  border-radius: 0.75rem !important;
+}

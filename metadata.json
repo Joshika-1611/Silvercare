@@ -1,0 +1,5 @@
+{
+  "name": "Elderly Care Companion",
+  "description": "A comprehensive health and safety companion for seniors, featuring medication reminders, appointment scheduling, emergency SOS, and caregiver monitoring.",
+  "requestFramePermissions": ["microphone", "geolocation"]
+}
